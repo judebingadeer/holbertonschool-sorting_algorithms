@@ -34,10 +34,13 @@ static long partition(int *array, long low, long high, size_t size)
 
 	if (i != high)
 	{
-		temp = array[i];
-		array[i] = array[high];
-		array[high] = temp;
-		print_array(array, size);
+		if (array[i] != array[high])
+		{
+			temp = array[i];
+			array[i] = array[high];
+			array[high] = temp;
+			print_array(array, size);
+		}
 	}
 
 	return (i);
